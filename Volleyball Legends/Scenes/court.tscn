@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cyihe56gonitj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fi0y5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhyqg"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5q6yg"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bgour"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fi0y5"]
+albedo_color = Color(0.37036458, 0.37036446, 0.37036443, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sdw7l"]
+
+[node name="Node3D" type="Node3D" unique_id=2005420638]
+
+[node name="Court" type="StaticBody3D" parent="." unique_id=1776063959]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Court" unique_id=1704530249]
+transform = Transform3D(15, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0)
+shape = SubResource("BoxShape3D_fi0y5")
+
+[node name="Inner Court" type="MeshInstance3D" parent="Court" unique_id=90061031]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0.002, 0)
+material_override = SubResource("StandardMaterial3D_rhyqg")
+mesh = SubResource("PlaneMesh_5q6yg")
+
+[node name="Outer Court" type="MeshInstance3D" parent="Court" unique_id=1833999359]
+transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 12, 0.00011062622, -1.9073486e-06, 0.025408745)
+mesh = SubResource("PlaneMesh_bgour")
+
+[node name="Walls" type="StaticBody3D" parent="." unique_id=1487333733]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls" unique_id=1618774893]
+transform = Transform3D(1.7887321e-07, 1, 0, -15, 1.1924881e-08, 0, 0, 0, 20, -6.901595, 5.849642, 0)
+material_override = SubResource("StandardMaterial3D_fi0y5")
+mesh = SubResource("PlaneMesh_sdw7l")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Walls" unique_id=785841281]
+transform = Transform3D(-1.7887321e-07, -1, -1.7484556e-06, -15, 1.1924881e-08, 0, 1.5637592e-14, 8.742278e-08, -20, 7.0207224, 5.849642, 0)
+material_override = SubResource("StandardMaterial3D_fi0y5")
+mesh = SubResource("PlaneMesh_sdw7l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Walls" unique_id=1336896988]
+transform = Transform3D(2.866028e-14, 4.371139e-08, -20, 15, -4.371139e-08, 0, -6.556708e-07, -1, -8.742278e-07, -6.901595, 5.849642, 11.890284)
+material_override = SubResource("StandardMaterial3D_fi0y5")
+mesh = SubResource("PlaneMesh_sdw7l")
+
+[node name="Upper" type="MeshInstance3D" parent="Walls" unique_id=119961117]
+transform = Transform3D(6.556708e-07, -3.821371e-15, -20, -1.3113416e-06, -1, 0, -15, 8.742278e-08, -8.742278e-07, 0, 10, 0)
+material_override = SubResource("StandardMaterial3D_fi0y5")
+mesh = SubResource("PlaneMesh_sdw7l")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Walls" unique_id=1570587628]
+transform = Transform3D(-7.818796e-15, -1.1924881e-08, 20, 15, -4.371139e-08, 0, 6.556708e-07, 1, 2.3849762e-07, 0.6180048, 5.849642, -11.914707)
+material_override = SubResource("StandardMaterial3D_fi0y5")
+mesh = SubResource("PlaneMesh_sdw7l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1801706527]
+transform = Transform3D(1, 0, 0, 0, -0.46346608, 0.88611466, 0, -0.88611466, -0.46346608, 0, 8.584936, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2120947015]
+transform = Transform3D(1, 0, 0, 0, 0.7344884, 0.6786213, 0, -0.6786213, 0.7344884, 0.018169045, 3.7784176, 0)
